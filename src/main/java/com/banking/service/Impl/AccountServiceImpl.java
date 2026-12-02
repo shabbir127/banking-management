@@ -2,6 +2,7 @@ package com.banking.service.Impl;
 
 import com.banking.entity.Account;
 import com.banking.entity.Customer;
+import com.banking.exception.DuplicateEmailException;
 import com.banking.repository.AccountRepository;
 import com.banking.repository.CustomerRepository;
 import com.banking.service.AccountService;
@@ -22,15 +23,20 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public Account createAccount(Account account) {
-
+         // checking whether the Account is already exist or not
         if (accountRepository.existsByAccountNumber(account.getAccountNumber())) {
-            throw new RuntimeException("Account number already exists");
+            throw new DuplicateEmailException(
+                    "Account number already exists: " + account.getAccountNumber());
         }
+
+
         Long customerId=account.getCustomer().getId();
+        //fetching customer records from DB
         Customer customer=customerRepository.findById(customerId)
                 .orElseThrow(()-> new RuntimeException(
                         "Customer not found With ID: " + customerId));
         account.setCustomer(customer);
+
         return accountRepository.save(account);
     }
 

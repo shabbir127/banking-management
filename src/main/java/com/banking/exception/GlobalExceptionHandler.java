@@ -41,4 +41,13 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(DuplicateAccountNumberException.class)
+    public ResponseEntity<String> handleDuplicateAccountNumber(
+            DuplicateAccountNumberException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+    }
+
 }

@@ -13,8 +13,10 @@ public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @Column(unique = true, nullable = false)
     private String accountNumber;
+
     private String accountType;
     private BigDecimal balance;
     private String status;
