@@ -78,5 +78,10 @@ public class GlobalExceptionHandler {
                 .body(ex.getMessage());
     }
 
+    @ExceptionHandler(InactiveAccountException.class)
+    public ResponseEntity<String> handleInactiveAccount(InactiveAccountException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ex.getMessage());
+    }
 
 }

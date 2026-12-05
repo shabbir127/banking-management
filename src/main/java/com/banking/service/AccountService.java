@@ -20,4 +20,6 @@ public interface AccountService {
 
     //delete by account Id
     void deleteAccount(Long id);
+
+
 }

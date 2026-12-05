@@ -1,6 +1,9 @@
 package com.banking.controller;
 
+import com.banking.dto.TransactionResponseDTO;
+import com.banking.dto.TransferResponseDTO;
 import com.banking.entity.Transaction;
+import com.banking.entity.TransferResponse;
 import com.banking.service.TransactionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,14 +25,14 @@ public class TransactionController {
     }
 
     @PostMapping("/deposit/{accountId}")
-    public ResponseEntity<Transaction> deposit(@PathVariable Long accountId, @RequestParam BigDecimal amount)
+    public ResponseEntity<TransactionResponseDTO> deposit(@PathVariable Long accountId, @RequestParam BigDecimal amount)
     {
        return new ResponseEntity<>(
                transactionService.deposit(accountId,amount), HttpStatus.CREATED);
     }
 
     @PostMapping("/withdraw/{accountId}")
-    public ResponseEntity<Transaction> withdraw(
+    public ResponseEntity<TransactionResponseDTO> withdraw(
             @PathVariable Long accountId,
             @RequestParam BigDecimal amount) {
 
@@ -39,7 +42,7 @@ public class TransactionController {
     }
 
     @PostMapping("/transfer")
-    public ResponseEntity<Transaction> transfer(
+    public ResponseEntity<TransferResponseDTO> transfer(
             @RequestParam Long fromAccountId,
             @RequestParam Long toAccountId,
             @RequestParam BigDecimal amount) {
@@ -50,7 +53,7 @@ public class TransactionController {
     }
 
     @GetMapping("/account/{accountId}")
-    public ResponseEntity<List<Transaction>> getTransactionsByAccountId(
+    public ResponseEntity<List<TransactionResponseDTO>> getTransactionsByAccountId(
             @PathVariable Long accountId) {
 
         return ResponseEntity.ok(
@@ -58,7 +61,7 @@ public class TransactionController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Transaction>> getAllTransactions() {
+    public ResponseEntity<List<TransactionResponseDTO>> getAllTransactions() {
 
         return ResponseEntity.ok(
                 transactionService.getAllTransactions());

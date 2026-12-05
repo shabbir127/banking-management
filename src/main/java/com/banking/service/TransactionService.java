@@ -1,6 +1,7 @@
 package com.banking.service;
 
-import com.banking.entity.Transaction;
+import com.banking.dto.TransactionResponseDTO;
+import com.banking.dto.TransferResponseDTO;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -8,19 +9,19 @@ import java.util.List;
 public interface TransactionService {
 
     //Add money to an account
-    Transaction deposit(Long accountId, BigDecimal amount);
+    TransactionResponseDTO deposit(Long accountId, BigDecimal amount);
 
     //Deduct money from an account
-    Transaction withdraw(Long accountId, BigDecimal amount);
+    TransactionResponseDTO  withdraw(Long accountId, BigDecimal amount);
 
     //Transfer money between two accounts
-    Transaction transfer(Long fromAccountId, Long toAccountId, BigDecimal amount);
+    TransferResponseDTO transfer(Long fromAccountId, Long toAccountId, BigDecimal amount);
 
     //Get account-specific history
-    List<Transaction> getTransactionsByAccountId(Long accountId);
+    List<TransactionResponseDTO > getTransactionsByAccountId(Long accountId);
 
     //Get all transactions
-    List<Transaction> getAllTransactions();
+    List<TransactionResponseDTO > getAllTransactions();
 
 
 }
